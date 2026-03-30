@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:authdb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER_CLASS_NAME:org.h2.Driver}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+server:
+  port: 8081
+application:
+  security:
+    jwt:
+      secret-key: ${JWT_SECRET_KEY:ZmFrZXNlY3JldGtleWZvcnBvcnRmb2xpb2F1dGhtYW5hZ2VyMTIzNDU2Nzg5MDEyMzQ1Njc4OTA=}
+      expiration: 86400000
